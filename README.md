@@ -88,8 +88,8 @@ Execute the CLI microscope to run inference and observe metric streaming in real
 # Run using defaults from .env
 python run_lab.py
 
-# Override with a custom prompt, model, or max tokens
-python run_lab.py --prompt "Compare space travel to ocean exploration" --model sshleifer/tiny-gpt2 --max_tokens 15
+# Override parameters like prompt, model, max tokens, and temperature (creativity vs determinism)
+python run_lab.py --prompt "Compare space travel to ocean exploration" --model sshleifer/tiny-gpt2 --max_tokens 15 --temp 0.2
 ```
 
 Generated outputs and cognitive metrics for each session are automatically saved under the `storage/` directory as structured JSON files for subsequent frontend ingestion.
