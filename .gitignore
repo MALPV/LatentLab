@@ -1,0 +1,22 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Environment configurations and secrets (Hugging Face Tokens, etc.)
+.env
+
+# Local database session storage (saves downstream metrics locally)
+storage/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# macOS system files
+.DS_Store
