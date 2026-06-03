@@ -6,6 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="LatentLab: Explore real-time LLM cognitive states, token-by-token entropy, surprise index, and 3D latent space trajectories." />
     <title>LatentLab | LLM Cognitive Observability Scope</title>
+    <!-- Polyfill for plotly.js-dist in Vite -->
+    <script>
+      if (typeof global === 'undefined') {
+        window.global = window;
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

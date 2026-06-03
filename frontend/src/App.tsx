@@ -12,9 +12,11 @@ import {
   Brain,
   AlertCircle
 } from 'lucide-react';
-import createPlotlyComponent from 'react-plotly.js/factory';
+import createPlotlyComponentModule from 'react-plotly.js/factory';
 import Plotly from 'plotly.js-dist';
 
+// Vite/ESM handling: extract the default export if it's nested
+const createPlotlyComponent = (createPlotlyComponentModule as any).default || createPlotlyComponentModule;
 const Plot = createPlotlyComponent(Plotly);
 import { ErrorBoundary } from './ErrorBoundary';
 
