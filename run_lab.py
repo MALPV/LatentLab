@@ -18,6 +18,7 @@ from app.metrics import (
     analyze_attention_distribution
 )
 from app.cognitive import compute_cognitive_profile
+from app.projections import LatentProjector
 
 # Colors for terminal styling
 class Colors:
@@ -89,6 +90,7 @@ def main():
     
     # Store token-by-token logs
     steps_log = []
+    hidden_states_history = []
     
     # Variables to calculate sliding cosine distance (surprise)
     previous_hidden = None
@@ -118,6 +120,7 @@ def main():
             probs = data["probabilities"]
             hidden = data["last_hidden_state"]
             embedding = data["embedding_state"]
+            hidden_states_history.append(hidden)
             seq_len = data["sequence_len"]
             prompt_len = data["prompt_len"]
             raw_attns = data["raw_attentions"]
@@ -218,6 +221,18 @@ def main():
     elapsed_time = time.time() - start_time
     tokens_generated = len(steps_log)
     speed = tokens_generated / elapsed_time if elapsed_time > 0 else 0
+    
+    # Apply dimensionality reduction to hidden states history
+    if len(hidden_states_history) > 0:
+        try:
+            projector = LatentProjector(hidden_states_history)
+            coords_2d = projector.project_2d()
+            coords_3d = projector.project_3d()
+            for i, step_stats in enumerate(steps_log):
+                step_stats["projection_2d"] = coords_2d[i].tolist()
+                step_stats["projection_3d"] = coords_3d[i].tolist()
+        except Exception as e:
+            print(f"\n{Colors.WARNING}Warning: Failed to calculate dimensional projections: {e}{Colors.ENDC}")
     
     # Printing summary and full text generated
     print("\n" + "="*80)
