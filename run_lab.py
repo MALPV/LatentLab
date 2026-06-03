@@ -17,6 +17,7 @@ from app.metrics import (
     calculate_cosine_similarity,
     analyze_attention_distribution
 )
+from app.cognitive import compute_cognitive_profile
 
 # Colors for terminal styling
 class Colors:
@@ -106,8 +107,8 @@ def main():
             top_k=args.top_k
         )
         
-        print(f"\n{Colors.CYAN}{Colors.BOLD}--- GENERATION STEPS & METRIC OBSERVATION ---{Colors.ENDC}")
-        header_line = f"{'Step':<5} | {'Token':<12} | {'Entropy (Shannon)':<18} | {'Surprise':<8} | {'Top Alternative Candidates':<40}"
+        print(f"\n{Colors.CYAN}{Colors.BOLD}--- GENERATION STEPS & COGNITIVE STATE PROFILE ---{Colors.ENDC}")
+        header_line = f"{'Step':<5} | {'Token':<12} | {'Entropy':<7} | {'Confid':<6} | {'Doubt':<5} | {'Surp':<5} | {'Curios':<6} | {'Top Alternative Candidates':<40}"
         print(header_line)
         print("-" * len(header_line))
         
@@ -128,7 +129,6 @@ def main():
             
             # 1. Calculate entropy (uncertainty)
             ent_val = calculate_entropy(probs)
-            ent_bar = make_progress_bar(ent_val, max_val=8.0, length=8)
             
             # 2. Calculate surprise (1.0 - Cosine Similarity of hidden state)
             surprise_val = 0.0
@@ -153,6 +153,16 @@ def main():
             # 5. Process attention
             attn_data = analyze_attention_distribution(raw_attns, seq_len, prompt_len)
             
+            # 6. Compute compound cognitive profile
+            cog_profile = compute_cognitive_profile(
+                entropy=ent_val,
+                surprise=surprise_val,
+                embedding_drift=emb_drift_val,
+                attention_entropy=attn_data["attention_entropy"],
+                sequence_len=seq_len,
+                top_candidates=top_candidates
+            )
+
             # Save stats for the time-series JSON
             step_stats = {
                 "step": step,
@@ -164,6 +174,12 @@ def main():
                 "attention_entropy": attn_data["attention_entropy"],
                 "prompt_attention_sum": attn_data["prompt_attention_sum"],
                 "generation_attention_sum": attn_data["generation_attention_sum"],
+                "cognitive_state": {
+                    "confidence": cog_profile["confidence"],
+                    "doubt": cog_profile["doubt"],
+                    "surprise": cog_profile["surprise"],
+                    "curiosity": cog_profile["curiosity"]
+                },
                 "top_candidates": [
                     {"token_str": c["token_str"], "probability": c["probability"]} 
                     for c in top_candidates
@@ -171,16 +187,18 @@ def main():
             }
             steps_log.append(step_stats)
             
-            # Printing detailed trace row
-            # Color-coding high entropy/surprise steps
-            ent_color = Colors.WARNING if ent_val > 4.5 else Colors.GREEN
-            surp_color = Colors.FAIL if surprise_val > 0.4 else Colors.BLUE
+            # Color-coding based on cognitive indices
+            doubt_color = Colors.WARNING if cog_profile["doubt"] > 0.5 else Colors.GREEN
+            surprise_color = Colors.FAIL if cog_profile["surprise"] > 0.4 else Colors.BLUE
             
             print(
                 f"{step:<5} | "
                 f"{Colors.BOLD}'{clean_token_disp}'{Colors.ENDC:<12} | "
-                f"{ent_color}{ent_val:5.2f} {ent_bar}{Colors.ENDC:<18} | "
-                f"{surp_color}{surprise_val:5.3f}{Colors.ENDC:<8} | "
+                f"{ent_val:7.2f} | "
+                f"{cog_profile['confidence']:6.2f} | "
+                f"{doubt_color}{cog_profile['doubt']:5.2f}{Colors.ENDC} | "
+                f"{surprise_color}{cog_profile['surprise']:5.2f}{Colors.ENDC} | "
+                f"{cog_profile['curiosity']:6.2f} | "
                 f"{candidates_str:<40}"
             )
             

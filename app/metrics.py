@@ -87,10 +87,19 @@ def analyze_attention_distribution(
         num_heads = layer_np.shape[1]
         total_heads += num_heads
         
-        # Select the attention of the last token: shape (num_heads, seq_len)
+        # Select the attention of the last token: shape (num_heads, seq_len_key)
         last_token_attn = layer_np[0, :, -1, :] 
-        # Sum across heads for this layer
-        accumulated_attn += np.sum(last_token_attn, axis=0)
+        # Sum across heads for this layer: shape (seq_len_key,)
+        heads_sum = np.sum(last_token_attn, axis=0)
+        
+        # Safely align different sequence lengths due to caching/padding differences
+        key_len = heads_sum.shape[0]
+        if key_len == sequence_len:
+            accumulated_attn += heads_sum
+        elif key_len < sequence_len:
+            accumulated_attn[:key_len] += heads_sum
+        else:
+            accumulated_attn += heads_sum[:sequence_len]
 
     # Average the weights across all heads and layers
     avg_attention = accumulated_attn / total_heads

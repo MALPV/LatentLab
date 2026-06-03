@@ -46,6 +46,7 @@ class LatentEngine:
             self.model_name,
             torch_dtype=torch.float16 if self.device != "cpu" else torch.float32,
             device_map=None,  # Explicitly load to self.device
+            attn_implementation="eager",  # Force eager attention to extract attention weights matrices
             token=hf_token
         ).to(self.device)
         self.model.eval()
