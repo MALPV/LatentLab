@@ -2,29 +2,157 @@
 
 @layer base {
   body {
-    @apply bg-slate-950 text-slate-100 antialiased font-sans selection:bg-purple-500/30 selection:text-purple-200;
+    @apply bg-[#0e0e0e] text-[#e5e2e1] antialiased selection:bg-[#00f0ff]/20 selection:text-[#dbfcff];
+    font-family: 'Inter', sans-serif;
+    background-color: #0c0c0c;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.03), transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(101, 242, 181, 0.01), transparent 30%);
+    background-attachment: fixed;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
-/* Premium Scrollbar */
+/* Technical Pulse Animation for active status */
+@keyframes status-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+    box-shadow: 0 0 6px rgba(101, 242, 181, 0.5);
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(101, 242, 181, 0.8);
+  }
+}
+
+.status-active-pulse {
+  animation: status-pulse 2s infinite ease-in-out;
+}
+
+/* Custom fade-in for candidates tooltips */
+@keyframes tooltip-fade-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: tooltip-fade-in 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium Technical Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-950/20;
+  background: #0e0e0e;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+  background: #2a2a2a;
+  border-radius: 2px;
 }
 
-/* Custom Glassmorphism styles */
+::-webkit-scrollbar-thumb:hover {
+  background: #3b494b;
+}
+
+/* Obsidian Pulse Layout & Panels (Glassmorphism HUD style) */
 .glass {
-  @apply bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 shadow-2xl;
+  background: rgba(28, 27, 27, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(132, 148, 149, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
 }
 
 .glass-interactive {
-  @apply bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 hover:border-purple-500/40 transition-all duration-300 shadow-xl hover:shadow-purple-500/5;
+  background: rgba(28, 27, 27, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(132, 148, 149, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-interactive:hover {
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 4px 24px rgba(0, 240, 255, 0.04), 0 0 10px rgba(0, 240, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Custom range sliders styling (Obsidian Pulse styling) */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #201f1f;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: #201f1f;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: #00f0ff;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -4px;
+  box-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
+  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.15s;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+  background: #dbfcff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+}
+
+input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: #201f1f;
+  border-radius: 2px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #00f0ff;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
+  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.15s;
+}
+
+input[type="range"]:hover::-moz-range-thumb {
+  transform: scale(1.2);
+  background: #dbfcff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
 }
