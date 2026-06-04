@@ -41,11 +41,12 @@ By the end of this experimental journey, we will have built a complete, self-con
 * **Latent Engine (Python/PyTorch):** A lightweight inference backend running locally on Apple Silicon (`mps`), capable of streaming token generations alongside their high-dimensional metrics (attention matrices, entropy, and layer activations).
 * **Cognitive Processor:** A math module that consumes raw outputs to compute real-time cognitive metrics.
 * **Storage Layer:** A time-series database (or a simplified relational schema) storing historical token-by-token states for past conversations.
-* **LatentScope UI (Vue/Tailwind or similar):** An interactive, highly visual frontend dashboard containing:
-  * Real-time charts of entropy, confidence, and surprise levels.
-  * Attention heatmaps highlighting where the model's focus is directed during key reasoning steps.
-  * 2D/3D projections (PCA/UMAP) showing the trajectories of hidden states as they move through different conceptual regions of the latent space.
-  * Cognitive state profiles comparing different conversation themes (e.g., philosophical dialogue vs. technical troubleshooting).
+* **Scientific Observability Console (SOC) (React / Vite / Tailwind):** An interactive, premium frontend dashboard containing:
+  * **Emergent Emotional Core (EEC):** A dynamic, multi-layered organic fluid blob that morphs in color, speed, and geometry to visualize cognitive states (Confidence, Doubt, Surprise, Curiosity) in real-time.
+  * **Attention Synapse Highlighter:** Reactively shading preceding tokens in the neural console to map attention weights upon hover.
+  * **Decisions Inspector:** Visualizing the alternative candidate logit distributions at each generation step.
+  * **2D & 3D Mindmap Projections:** Rendered via specialized transparent Plotly layouts to trace hidden states inside the latent space.
+  * **Dual-Language HUD:** Multi-language interface supporting English (default) and Spanish.
 
 ---
 

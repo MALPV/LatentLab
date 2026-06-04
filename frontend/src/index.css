@@ -1,13 +1,38 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --background: #0b0f19;
+    --surface: #111827;
+    --surface-hover: #1f2937;
+    --primary: #2979ff;
+    --primary-glow: rgba(41, 121, 255, 0.15);
+    --secondary: #00e5ff;
+    --border: #1f2937;
+    --border-active: #374151;
+    --on-surface: #f3f4f6;
+    --muted: #9ca3af;
+    
+    /* Calibración de Estados Emocionales */
+    --confidence: #00e676;
+    --doubt: #ff9100;
+    --surprise: #ff1744;
+    --curiosity: #d500f9;
+
+    --confidence-glow: rgba(0, 230, 118, 0.15);
+    --doubt-glow: rgba(255, 145, 0, 0.15);
+    --surprise-glow: rgba(255, 23, 68, 0.15);
+    --curiosity-glow: rgba(213, 0, 249, 0.15);
+  }
+
   body {
-    @apply bg-[#0e0e0e] text-[#e5e2e1] antialiased selection:bg-[#00f0ff]/20 selection:text-[#dbfcff];
-    font-family: 'Inter', sans-serif;
-    background-color: #0c0c0c;
+    @apply antialiased selection:bg-blue-600/30 selection:text-blue-100;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--background);
+    color: var(--on-surface);
     background-image: 
-      radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.03), transparent 50%),
-      radial-gradient(circle at 100% 100%, rgba(101, 242, 181, 0.01), transparent 30%);
+      radial-gradient(circle at 50% 0%, rgba(41, 121, 255, 0.08), transparent 60%),
+      radial-gradient(circle at 0% 100%, rgba(0, 229, 255, 0.04), transparent 40%);
     background-attachment: fixed;
   }
 
@@ -16,143 +41,169 @@
   }
 }
 
-/* Technical Pulse Animation for active status */
-@keyframes status-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.9;
-    box-shadow: 0 0 6px rgba(101, 242, 181, 0.5);
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 1;
-    box-shadow: 0 0 12px rgba(101, 242, 181, 0.8);
-  }
+/* Grilla Técnica de Laboratorio */
+.technical-grid {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
 }
 
-.status-active-pulse {
-  animation: status-pulse 2s infinite ease-in-out;
+.technical-grid-fine {
+  background-size: 8px 8px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
 }
 
-/* Custom fade-in for candidates tooltips */
-@keyframes tooltip-fade-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 4px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
+/* Efecto de Vidrio de Instrumentación */
+.scientific-panel {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 
-.animate-fade-in {
-  animation: tooltip-fade-in 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.scientific-panel-interactive:hover {
+  border-color: rgba(41, 121, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(41, 121, 255, 0.04), 0 0 16px rgba(41, 121, 255, 0.02);
 }
 
-/* Premium Technical Scrollbar */
+/* Animaciones Orgánicas para el Núcleo Emocional (EEC) - Opción A */
+@keyframes fluid-morph-1 {
+  0% { border-radius: 45% 55% 60% 40% / 45% 45% 55% 55%; }
+  33% { border-radius: 60% 40% 55% 45% / 55% 40% 60% 45%; }
+  66% { border-radius: 40% 60% 40% 60% / 45% 55% 45% 55%; }
+  100% { border-radius: 45% 55% 60% 40% / 45% 45% 55% 55%; }
+}
+
+@keyframes fluid-morph-2 {
+  0% { border-radius: 50% 50% 40% 60% / 50% 60% 40% 50%; }
+  33% { border-radius: 40% 60% 60% 40% / 60% 45% 55% 40%; }
+  66% { border-radius: 60% 40% 45% 55% / 45% 50% 50% 55%; }
+  100% { border-radius: 50% 50% 40% 60% / 50% 60% 40% 50%; }
+}
+
+@keyframes spin-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-counter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Capas del Blob Orgánico */
+.blob-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: blur(12px) contrast(1.2);
+  mix-blend-mode: screen;
+}
+
+.blob-layer {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+  opacity: 0.65;
+  transition: background-color 0.8s ease, transform 0.3s ease, border-radius 0.8s ease;
+}
+
+.blob-layer-1 {
+  animation: fluid-morph-1 12s infinite linear, spin-clockwise 24s infinite linear;
+}
+
+.blob-layer-2 {
+  animation: fluid-morph-2 8s infinite linear, spin-counter 16s infinite linear;
+  opacity: 0.55;
+  scale: 0.95;
+}
+
+.blob-layer-3 {
+  animation: fluid-morph-1 16s infinite linear, spin-clockwise 32s infinite linear;
+  opacity: 0.45;
+  scale: 0.88;
+}
+
+/* Pulsación de Status */
+@keyframes heart-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.status-pulse-active {
+  animation: heart-pulse 2.5s infinite ease-in-out;
+}
+
+/* Tooltip Fade In */
+@keyframes dropdown-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-dropdown {
+  animation: dropdown-fade-in 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbars Científicos de Precisión */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0e0e0e;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
+  background: #1f2937;
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b494b;
+  background: #374151;
 }
 
-/* Obsidian Pulse Layout & Panels (Glassmorphism HUD style) */
-.glass {
-  background: rgba(28, 27, 27, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(132, 148, 149, 0.15);
-  border-radius: 4px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
-}
-
-.glass-interactive {
-  background: rgba(28, 27, 27, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(132, 148, 149, 0.15);
-  border-radius: 4px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glass-interactive:hover {
-  border-color: rgba(0, 240, 255, 0.45);
-  box-shadow: 0 4px 24px rgba(0, 240, 255, 0.04), 0 0 10px rgba(0, 240, 255, 0.08);
-  transform: translateY(-1px);
-}
-
-/* Custom range sliders styling (Obsidian Pulse styling) */
+/* Personalización de los Deslizadores de Calibración */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 4px;
-  background: #201f1f;
-  border-radius: 2px;
+  height: 3px;
+  background: #1f2937;
+  border-radius: 1.5px;
   outline: none;
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
   width: 100%;
-  height: 4px;
+  height: 3px;
   cursor: pointer;
-  background: #201f1f;
-  border-radius: 2px;
+  background: #1f2937;
+  border-radius: 1.5px;
 }
 
 input[type="range"]::-webkit-slider-thumb {
-  height: 12px;
-  width: 12px;
+  height: 10px;
+  width: 10px;
   border-radius: 50%;
-  background: #00f0ff;
+  background: var(--primary);
   cursor: pointer;
   -webkit-appearance: none;
-  margin-top: -4px;
-  box-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
-  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.15s;
+  margin-top: -3.5px;
+  box-shadow: 0 0 8px rgba(41, 121, 255, 0.6);
+  transition: transform 0.1s, background-color 0.1s;
 }
 
 input[type="range"]:hover::-webkit-slider-thumb {
-  transform: scale(1.2);
-  background: #dbfcff;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
-}
-
-input[type="range"]::-moz-range-track {
-  width: 100%;
-  height: 4px;
-  cursor: pointer;
-  background: #201f1f;
-  border-radius: 2px;
-}
-
-input[type="range"]::-moz-range-thumb {
-  height: 12px;
-  width: 12px;
-  border: none;
-  border-radius: 50%;
-  background: #00f0ff;
-  cursor: pointer;
-  box-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
-  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.15s;
-}
-
-input[type="range"]:hover::-moz-range-thumb {
-  transform: scale(1.2);
-  background: #dbfcff;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+  transform: scale(1.3);
+  background: #00e5ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
 }

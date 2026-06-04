@@ -159,7 +159,8 @@ def stream_observability(
                     "top_candidates": [
                         {"token_str": c["token_str"], "probability": c["probability"]}
                         for c in top_candidates
-                    ]
+                    ],
+                    "attention_weights": attn_data["attention_weights"]
                 }
                 steps_log.append(step_stats)
                 
