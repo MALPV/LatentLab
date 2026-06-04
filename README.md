@@ -91,6 +91,12 @@ python run_lab.py
 
 # Override parameters like prompt, model, max tokens, and temperature (creativity vs determinism)
 python run_lab.py --prompt "Compare space travel to ocean exploration" --model sshleifer/tiny-gpt2 --max_tokens 15 --temp 0.2
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 ```
 
 Generated outputs and cognitive metrics for each session are automatically saved under the `storage/` directory as structured JSON files for subsequent frontend ingestion.
